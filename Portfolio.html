@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Snowbe - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #0a0118 0%, #1a0b2e 50%, #2d1b4e 100%);
+            color: #e0e0e0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 1, 24, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(138, 92, 246, 0.1);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(138, 92, 246, 0.5);
+        }
+
+        nav a {
+            margin-left: 2.5rem;
+            color: #e0e0e0;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(138, 92, 246, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting {
+            font-size: 1.2rem;
+            color: #a78bfa;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #d4d4d8;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #a78bfa;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #a78bfa;
+            border: 2px solid #a78bfa;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(167, 139, 250, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        #about {
+            background: rgba(138, 92, 246, 0.03);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #d4d4d8;
+            margin-bottom: 1.5rem;
+        }
+
+        .soft-skills {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .soft-skills strong {
+            color: #a78bfa;
+        }
+
+        /* Skills Section */
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-box {
+            background: rgba(138, 92, 246, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(138, 92, 246, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(138, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(138, 92, 246, 0.2);
+        }
+
+        .skill-box h3 {
+            color: #a78bfa;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-box p {
+            color: #d4d4d8;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(138, 92, 246, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(138, 92, 246, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(138, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(138, 92, 246, 0.2);
+        }
+
+        .project-card h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: #d4d4d8;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .project-card strong {
+            color: #a78bfa;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #a78bfa;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: #c4b5fd;
+            gap: 0.8rem;
+        }
+
+        /* Education & Experience */
+        .timeline-container {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            background: rgba(138, 92, 246, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border-left: 4px solid #8b5cf6;
+            border: 1px solid rgba(138, 92, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(138, 92, 246, 0.5);
+            box-shadow: 0 10px 30px rgba(138, 92, 246, 0.2);
+        }
+
+        .timeline-item h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-item > p {
+            color: #a78bfa;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item li {
+            color: #d4d4d8;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .timeline-item li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #a78bfa;
+            font-weight: bold;
+        }
+
+        /* Achievements */
+        #achievements ul {
+            max-width: 800px;
+            margin: 2rem auto 0;
+            list-style: none;
+        }
+
+        #achievements li {
+            background: rgba(138, 92, 246, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            border: 1px solid rgba(138, 92, 246, 0.2);
+            color: #d4d4d8;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding-left: 2.5rem;
+            position: relative;
+        }
+
+        #achievements li::before {
+            content: '🏆';
+            position: absolute;
+            left: 1rem;
+        }
+
+        #achievements li:hover {
+            transform: translateX(5px);
+            border-color: rgba(138, 92, 246, 0.5);
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin: 2rem auto 3rem;
+        }
+
+        .contact-info p {
+            color: #d4d4d8;
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info a {
+            color: #a78bfa;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: #c4b5fd;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(138, 92, 246, 0.05);
+            border: 1px solid rgba(138, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form button {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: center;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            background: rgba(10, 1, 24, 0.8);
+            border-top: 1px solid rgba(138, 92, 246, 0.1);
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                margin-left: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .skill-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">MS</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <p class="greeting">Hello! I Am <span class="highlight">Maria Snowbe</span></p>
+            <h1 class="hero-title">Full Stack <span class="highlight">Developer</span></h1>
+            <p class="hero-subtitle">Passionate about building smart systems that solve real-world problems</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="resume.pdf" class="btn btn-secondary" target="_blank">Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>
+                I am a Final-Year Computer Science Engineering student with a deep interest in Full Stack Development and UI/UX Design. I enjoy creating responsive, dynamic, and user-centric web applications that combine functionality with great visual appeal.
+
+With hands-on experience in both front-end and back-end technologies, I focus on building complete solutions that deliver seamless user experiences. I am always eager to learn new tools, frameworks, and design trends to stay updated in the ever-evolving tech landscape.
+
+My goal is to apply my skills and creativity in real-world projects, collaborate with passionate teams, and continue growing as a developer who bridges the gap between design and technology. </p>
+           
+            <p class="soft-skills"><strong>Soft Skills:</strong> Teamwork, Creativity, Problem-solving, Adaptability</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-container">
+            <div class="skill-box">
+                <h3>Programming</h3>
+                <p>Python, JavaScript</p>
+            </div>
+            <div class="skill-box">
+                <h3>Frontend</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+            <div class="skill-box">
+                <h3>Backend/Database</h3>
+                <p>MySQL, APIs</p>
+            </div>
+            <div class="skill-box">
+                <h3>Cloud/Tools</h3>
+                <p>AWS Basics, Oracle VirtualBox, Git</p>
+            </div>
+            <div class="skill-box">
+                <h3>Design</h3>
+                <p>Figma, Adobe XD</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Image Labeling Tool</h3>
+                <p>Annotation tool for creating ML training datasets with multiple shape support. Features polygon/rectangle/text annotations, undo/redo system, and Pascal VOC/YOLO export.</p>
+                <p><strong>Technologies:</strong> PHP, JavaScript, HTML5 Canvas, Touch Events</p>
+                <a href="https://github.com/MariaSnowbe/Labeling" target="_blank" class="project-link">
+                    View on GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3>Text Emotion Analysis</h3>
+                <p>NLP tool for analyzing emotional content and sentiment in text. Performs keyword-based emotion detection, text classification, and sentiment scoring.</p>
+                <p><strong>Technologies:</strong> JavaScript, Chart.js, NLP</p>
+                <a href="https://github.com/MariaSnowbe/-Natural-Language-Processing" target="_blank" class="project-link">
+                    View on GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3>Object Detection System</h3>
+                <p>Real-time object detection using TensorFlow.js COCO-SSD model. Includes live camera feeds, polygon annotation, confidence scoring, and object filtering.</p>
+                <p><strong>Technologies:</strong> JavaScript, TensorFlow.js, COCO-SSD, HTML5 Canvas</p>
+                <a href="https://github.com/MariaSnowbe/Computer-vision" target="_blank" class="project-link">
+                    View on GitHub <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- <div class="project-card">
+                <h3>Web Interface Design</h3>
+                <p>Complete web application UI design for travel booking interface and destination discovery. Interactive prototype with hover states, transitions, and comprehensive component libraries.</p>
+                <p><strong>Tools:</strong> Figma, Interaction Design, Wireframing</p>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <h3>Bachelor of Engineering (B.E.) in Computer Science and Engineering</h3>
+                <p>Adhiyamaan College of Engineering, Hosur | Graduation Year: 2026 | CGPA: 8.305</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Senior Secondary Education</h3>
+                <p>Sri Vijay Vidyalaya Matriculation Higher Secondary School, Hosur | 82.83% | May 2021</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Secondary Education</h3>
+                <p>St. Joseph's Matriculation Higher Secondary School, Hosur | 82.8% | March 2019</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <h3>Full Stack Developer Intern - Make Clouds, Bangalore</h3>
+                <p>June 2025 – Sept 2025 (On-site)</p>
+                <ul>
+                    <li>Developed real-time web applications with responsive UIs using HTML, CSS, and JavaScript.</li>
+                    <li>Collaborated with designers and backend developers to deliver dynamic features.</li>
+                    <li>Gained experience in version control, agile workflows, and deployment.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Full Stack Developer Intern - Edu-versity</h3>
+                <p>Jan 2025 – Feb 2025 (Remote)</p>
+                <ul>
+                    <li>Built responsive front-end interfaces and integrated them with back-end systems.</li>
+                    <li>Completed a structured internship in full stack web development.</li>
+                    <li>Collaborated effectively in a remote environment to solve technical challenges.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <h2 class="section-title">Achievements & Certifications</h2>
+        <ul>
+            <li>Completed Full Stack Web Development – Coursera</li>
+            <li>Participated in Smart India Hackathon</li>
+        </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <p>Feel free to reach out via email or connect with me on LinkedIn or GitHub.</p>
+            <p>Email: <a href="mailto:maria06snowbe@gmail.com">maria06snowbe@gmail.com</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/mariasnowbe22" target="_blank">linkedin.com/in/mariasnowbe22</a></p>
+            <p>GitHub: <a href="https://github.com/MariaSnowbe" target="_blank">github.com/MariaSnowbe</a></p>
+        </div>
+
+        <section id="contact" class="contact-section">
+  <h2>Contact Me</h2>
+  <form action="mailto:maria06snowbe@gmail.com" method="post" enctype="text/plain" class="contact-form">
+    
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+    <label for="email">Your Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+    <label for="message">Your Message</label>
+    <textarea id="message" name="message" placeholder="Write your message here..." rows="5" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Maria Snowbe. All rights reserved.</p>
+    </footer>
+</body>
+</html>
